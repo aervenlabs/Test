@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Atharv Amol Jadhav's personal portfolio is currently under construction. Check back soon for projects, experience and more.">
+  <meta name="theme-color" content="#fafaf8" id="theme-color">
+  <title>ATHYXX — Under Construction</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('athyxx-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    }());
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fafaf8;
+      --fg: #17181b;
+      --muted: #696d75;
+      --line: #e5e5e1;
+      --surface: #f0f0ed;
+      --accent: #327255;
+      --accent-halo: #dcece1;
+      --hover: #eaeae6;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #131416;
+      --fg: #f1f1ef;
+      --muted: #a5a7ae;
+      --line: #2b2d30;
+      --surface: #202225;
+      --accent: #8acaa1;
+      --accent-halo: #243c2e;
+      --hover: #292b2e;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --bg: #131416;
+        --fg: #f1f1ef;
+        --muted: #a5a7ae;
+        --line: #2b2d30;
+        --surface: #202225;
+        --accent: #8acaa1;
+        --accent-halo: #243c2e;
+        --hover: #292b2e;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .shell {
+      width: min(100% - 48px, 740px);
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.055em;
+    }
+
+    .wordmark span { color: var(--muted); }
+
+    .theme-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+      font: inherit;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .theme-button[hidden] { display: none; }
+    .theme-button:hover { background: var(--hover); }
+    .theme-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      align-items: center;
+      padding-block: clamp(72px, 13vh, 144px);
+    }
+
+    .intro { max-width: 660px; }
+
+    .monogram {
+      display: inline-grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 32px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      font-size: 24px;
+      font-weight: 750;
+      letter-spacing: -0.1em;
+      user-select: none;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+    }
+
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-halo);
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(40px, 7vw, 64px);
+      line-height: 1.08;
+      font-weight: 760;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .description {
+      max-width: 510px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2.4vw, 18px);
+      line-height: 1.7;
+    }
+
+    .signature {
+      margin: 32px 0 0;
+      color: var(--fg);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    footer {
+      padding-block: 23px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer p { margin: 0; }
+    footer strong { color: var(--fg); font-weight: 600; }
+
+    @media (max-width: 420px) {
+      .shell { width: calc(100% - 40px); }
+      header { padding-block: 16px; }
+      main { padding-block: 60px; }
+      .monogram { width: 56px; height: 56px; margin-bottom: 26px; }
+      h1 { font-size: clamp(36px, 10vw, 45px); }
+      .description { margin-top: 20px; }
+      footer { padding-block: 18px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body, .theme-button { transition: background-color 180ms ease, color 180ms ease; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <div class="wordmark" aria-label="ATHYXX">ATHYXX<span>.</span></div>
+    <button type="button" class="theme-button" id="theme-button" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <span id="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="monogram" aria-hidden="true">AJ.</div>
+      <p class="status">Website under construction</p>
+      <h1 id="page-title">Hi, I'm Atharv.<span>Something new is in the works.</span></h1>
+      <p class="description">
+        I'm building my personal corner of the web — a place for my projects,
+        experiences, and everything I'm learning along the way.
+        Check back soon.
+      </p>
+      <p class="signature">— Atharv Amol Jadhav</p>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <p>© <span id="year">2026</span> <strong>ATHYXX</strong></p>
+    <p>Built by Atharv Amol Jadhav</p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById('theme-button');
+      var icon = document.getElementById('theme-icon');
+      var themeColor = document.getElementById('theme-color');
+      var preference = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function currentTheme() {
+        return root.dataset.theme || (preference.matches ? 'dark' : 'light');
+      }
+
+      function updateButton() {
+        var dark = currentTheme() === 'dark';
+        icon.textContent = dark ? '☀' : '☾';
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        themeColor.setAttribute('content', dark ? '#131416' : '#fafaf8');
+      }
+
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('athyxx-theme', next); } catch (_) {}
+        updateButton();
+      });
+
+      if (preference.addEventListener) {
+        preference.addEventListener('change', updateButton);
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      updateButton();
+    }());
+  </script>
+</body>
+</html>
